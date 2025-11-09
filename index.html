@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTokShop - Oferta Relâmpago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #FFFFFF;
+  color: #111827;
+  line-height: 1.6;
+  padding-top: 60px;
+  padding-bottom: 88px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  padding-top: 20px;
+}
+
+/* Modal Overlay (Image 1) */
+.modal-overlay {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 72px;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.modal-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  max-width: 90vw;
+  max-height: calc(100vh - 132px);
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.product-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #FF6B00, #FF6B00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.promotional-bar {
+  padding: 16px;
+  background: linear-gradient(135deg, #FE7A38, #FE7A38);
+  color: white;
+}
+
+.price-display {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.original-price {
+  font-size: 16px;
+  text-decoration: line-through;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.discount-badge {
+  display: inline-block;
+  background-color: #FFFFFF;
+  color: #FF4D00;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.offer-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.countdown-timer {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Product Details Section (Image 2) */
+.product-details {
+  background-color: #FFFFFF;
+  padding: 24px;
+  margin: 24px 0;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+}
+
+.promo-tag {
+  background-color: #DBEAFE;
+  color: #193c6b;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.product-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.star-rating {
+  color: #FFC107;
+  font-size: 20px;
+}
+
+.rating-text {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.review-count {
+  font-size: 14px;
+  color: #6B7280;
+}
+
+.sales-info {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 24px;
+}
+
+.voltage-section {
+  margin-bottom: 24px;
+}
+
+.voltage-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.voltage-option {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background-color: #F8F9FA;
+  font-size: 14px;
+  color: #111827;
+}
+
+.service-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.service-icon {
+  width: 24px;
+  height: 24px;
+  color: #00B894;
+}
+
+.service-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #00B894;
+  margin-bottom: 2px;
+}
+
+.service-desc {
+  font-size: 14px;
+  color: #6B7280;
+}
+
+/* Customer Reviews Section (Image 3) */
+.reviews-section {
+  background-color: #FFFFFF;
+  padding: 24px;
+  margin: 24px 0;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+}
+
+.reviews-header {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+}
+
+.review-card {
+  padding: 24px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.reviewer-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.reviewer-info {
+  flex: 1;
+}
+
+.reviewer-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.reviewer-location {
+  font-size: 14px;
+  color: #6B7280;
+}
+
+.review-text {
+  font-size: 16px;
+  color: #111827;
+  line-height: 1.6;
+  margin: 16px 0;
+}
+
+.review-images {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.review-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background-color: #F8F9FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  font-size: 12px;
+}
+
+/* Store Reviews & Product Description (Image 4) */
+.store-section {
+  background-color: #FFFFFF;
+  padding: 24px;
+  margin: 24px 0;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background-color: #F8F9FA;
+  font-size: 14px;
+  color: #111827;
+}
+
+.filter-button .filled-star {
+  color: #FFC107;
+}
+
+.jbl-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: #F8F9FA;
+  border-radius: 8px;
+}
+
+.jbl-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #E62B1E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.jbl-info {
+  flex: 1;
+}
+
+.jbl-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.product-count {
+  font-size: 14px;
+  color: #6B7280;
+}
+
+.follow-button {
+  padding: 8px 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.product-description {
+  margin-top: 24px;
+}
+
+.description-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.feature-header {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.description-text {
+  font-size: 16px;
+  color: #111827;
+  line-height: 1.6;
+}
+
+/* Collapsible Sections (Image 5) */
+.collapsible-section {
+  background-color: #FFFFFF;
+  margin: 24px 0;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+}
+
+.collapsible-header {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.collapsible-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.collapsible-icon {
+  width: 24px;
+  height: 24px;
+  color: #6B7280;
+  transition: transform 0.3s ease;
+}
+
+.collapsible-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.collapsible-content {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.collapsible-content.expanded {
+  max-height: 200px;
+  padding: 16px;
+}
+
+.legal-notice {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 16px;
+}
+
+.legal-list {
+  font-size: 14px;
+  color: #6B7280;
+  padding-left: 16px;
+}
+
+/* Fixed Top Navigation (Image 7) */
+.top-navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 1001;
+  border-radius: 0 0 12px 12px;
+}
+
+.top-nav-container {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.top-nav-right {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.top-nav-icon {
+  width: 24px;
+  height: 24px;
+  color: #111827;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.top-nav-icon:hover {
+  color: #FF005C;
+  transform: scale(1.1);
+}
+
+/* Fixed Bottom Navigation (Image 6) */
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #F8F9FA;
+  padding: 0 16px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.bottom-nav-container {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  color: #6B7280;
+}
+
+.nav-label {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.reviews-btn {
+  padding: 8px 12px;
+  background-color: #E5E7EB;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.cta-button {
+  height: 48px;
+  padding: 0 24px;
+  background-color: #FF005C;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.cta-button:hover {
+  background-color: #D6004D;
+}
+
+.cta-button:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 720px) {
+  body {
+    background-color: #F8F9FA;
+  }
+
+  .top-navigation {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 720px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .bottom-navigation {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 720px;
+    border-radius: 12px 12px 0 0;
+  }
+}
+</style>
+
+</head>
+<body>
+<!-- Fixed Top Navigation (Image 7) - ALWAYS VISIBLE -->
+ 
+<div class="top-navigation">
+<div class="top-nav-container">
+<div class="top-nav-left">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left w-6 h-6 text-gray-800"><path d="m15 18-6-6 6-6"></path></svg>
+<svg class="top-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</div>
+<div class="top-nav-right">
+<svg class="top-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="18" cy="5" r="3"></circle>
+<circle cx="6" cy="12" r="3"></circle>
+<circle cx="18" cy="19" r="3"></circle>
+<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+<line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart w-6 h-6 text-gray-800"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+
+  
+</div>
+<style>
+.product-tabs {
+  position: fixed;
+  top: 60px; /* ajuste conforme altura do seu header */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  z-index: 1000;
+  padding: 10px 0;
+}
+
+.product-tabs .tab {
+  font-size: 15px;
+  font-weight: 500;
+  color: #888;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.product-tabs .tab.active {
+  color: #000;
+}
+
+.product-tabs .tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 60%;
+  height: 2px;
+  background: #000;
+  border-radius: 2px;
+}
+</style>
+</svg>
+</div>
+</div>
+</div>
+
+<section class="hero-banner"> <alterarimagem></alterarimagem>
+  <section class="carousel-section">
+  <div class="carousel-container">
+    <div class="carousel-images">
+      <img 
+        src="https://myargs.com/wp-content/uploads/2025/11/Se80914b80afd4b4da9dc6890b5524fafR.jpg_960x960q75.jpg_.avif" 
+        alt="Produto 1">
+      <img 
+        src="https://myargs.com/wp-content/uploads/2025/11/LED-Lights-Included.jpg" 
+        alt="Produto 2">
+      <img 
+        src="https://myargs.com/wp-content/uploads/2025/11/S4625576b598049d29dab3d5ba008d465e.jpg_960x960q75.jpg_.avif" 
+        alt="Produto 3">
+    </div>
+  </div>
+</section>
+
+<style>
+.carousel-section {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-images {
+  display: flex;
+  transition: transform 1s ease;
+  width: 100%;
+}
+
+.carousel-images img {
+  width: 100%;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+</style>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll('.carousel-images img');
+const totalSlides = slides.length;
+
+function showNextSlide() {
+  index = (index + 1) % totalSlides;
+  document.querySelector('.carousel-images').style.transform = 
+    `translateX(-${index * 100}%)`;
+}
+
+setInterval(showNextSlide, 3000); // troca a cada 3 segundos
+</script>
+
+
+<!-- ====== SEÇÃO OFERTA RELÂMPAGO ====== -->
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta Relâmpago</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.oferta-relampago {
+  background-color: #FE7A38;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 12px 18px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  margin: 0; /* 🔥 Remove qualquer respiro entre seções */
+}
+
+/* selo + preço antigo empilhados */
+.bloco-desconto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0; /* sem espaço entre -97% e R$ 3.999,00 */
+  flex-shrink: 0;
+}
+
+.selo-desconto {
+  background-color: #fff;
+  color: #FF2D6B;
+  font-weight: bold;
+  font-size: clamp(11px, 1.6vw, 13px);
+  border-radius: 20px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+
+.preco-antigo {
+  font-size: clamp(12px, 1.5vw, 15px);
+  color: rgba(255,255,255,0.9);
+  text-decoration: line-through;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* bloco de preços */
+.precos {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: nowrap;
+  color: #fff;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.texto-inicial {
+  font-size: clamp(13px, 1.8vw, 16px);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.preco-atual {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* bloco da oferta relâmpago */
+.oferta-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.icone svg {
+  width: clamp(14px, 2vw, 18px);
+  height: clamp(14px, 2vw, 18px);
+  fill: #fff;
+  flex-shrink: 0;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  font-size: clamp(11px, 1.6vw, 14px);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.titulo {
+  font-weight: bold;
+}
+
+.tempo strong {
+  font-weight: bold;
+  color: #fff;
+}
+
+/* responsivo */
+@media (max-width: 480px) {
+  .oferta-relampago {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="oferta-relampago">
+  <div class="bloco-desconto">
+    <div class="selo-desconto">-97%</div>
+    <div class="preco-antigo">R$ 3.999,00</div>
+  </div>
+
+  <div class="precos">
+    <span class="texto-inicial">A partir de R$</span>
+    <span class="preco-atual">129,90</span>
+  </div>
+
+  <div class="oferta-info">
+    <div class="icone">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+      </svg>
+    </div>
+    <div class="texto">
+      <span class="titulo">Oferta Relâmpago</span>
+      <span class="tempo">Termina em <strong>1 dia</strong></span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+
+<!-- ====== FIM SEÇÃO OFERTA ====== -->
+
+    
+<!-- Product Details Section (Image 2) -->
+<section class="product-details">
+<div class="promo-tag">Promo do Mês</div>
+<h1 class="product-title">Árvore de Natal Premium de 2m  Entrega Garantida Antes do Natal 🎄
+
+</h1> <alterarnome></alterarnome>
+<div class="rating-section">
+<div class="star-rating">★★★★</div>
+<div class="rating-text">4.7</div>
+<div class="review-count">(207 avaliações) 2.473 vendidos</div>
+</div>
+
+
+
+</div>
+
+<!-- FRETE (versão idêntica à imagem, com ícone externo) -->
+<div class="shipping-info">
+  <div class="shipping-icon">
+    <img src="https://novembertktk.shop/assets/truck-icon-Dwo68HgV.png" alt="Ícone de caminhão">
+  </div>
+
+  <div class="shipping-details">
+    <div class="shipping-top">
+      <span class="shipping-badge">Frete grátis</span>
+
+      <div class="shipping-date-wrap">
+        <span class="shipping-date">Receba até 11–13 de nov</span>
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9 6l6 6-6 6" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="shipping-fee">
+      Taxa de envio: <s>R$ 13,20</s>
+    </div>
+  </div>
+</div>
+
+<style>
+.shipping-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #222;
+  font-size: 20px;
+  line-height: 1.2;
+  background-color: #fcfcfc;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+/* ícone PNG com dimensões e alinhamento fiéis */
+.shipping-icon img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  margin-top: 2px;
+}
+
+/* detalhes à direita do ícone */
+.shipping-details {
+  display: flex;
+  flex-direction: column;
+}
+
+/* linha superior: selo + data */
+.shipping-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* selo "Frete grátis" verde */
+.shipping-badge {
+  background-color: #E9F9F0;
+  color: #1B8F45;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* área da data com seta */
+.shipping-date-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shipping-date {
+  color: #222;
+  font-size: 13px;
+}
+
+/* chevron */
+.chev {
+  opacity: 0.7;
+  margin-left: 2px;
+}
+
+/* linha da taxa riscada */
+.shipping-fee {
+  margin-top: 6px;
+  color: #7a7a7a;
+  font-size: 13px;
+}
+
+.shipping-fee s {
+  color: #9b9b9b;
+  text-decoration-thickness: 2px;
+}
+
+/* responsivo */
+@media (max-width: 420px) {
+  .shipping-info { gap: 8px; font-size: 13px; padding: 10px 12px; }
+  .shipping-badge { font-size: 12px; padding: 3px 6px; }
+  .shipping-date { font-size: 12px; }
+  .shipping-fee { font-size: 12px; }
+}
+</style>
+
+
+
+</div>
+</div>
+<div class="service-card">
+
+<path d="M9 12l2 2 4-4"></path>
+<path d="m21 12-11-4-11 4m11-4 11 4-11-4"></path>
+</svg>
+<div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços do TikTok Shop</title>
+  <style>
+    /* ===== ESTILO GLOBAL PADRÃO ===== */
+    * {
+      font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      color: #111827;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* ===== BLOCO DE SERVIÇOS ===== */
+    .tiktok-services {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .services-box {
+      background-color: #f9f6ef;
+      border-radius: 8px;
+      padding: 14px 16px;
+      max-width: 360px;
+      width: 100%;
+      color: #000;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .services-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #7a5e00;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .services-header svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 6px;
+      stroke: none;
+      fill: #7a5e00;
+      flex-shrink: 0;
+    }
+
+    .services-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .services-arrow {
+      width: 14px;
+      height: 14px;
+      fill: #7a5e00;
+      opacity: 0.7;
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .services-list li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .services-list svg {
+      width: 14px;
+      height: 14px;
+      stroke: none;
+      fill: #c49c2a;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    /* Hover discreto */
+    .services-list li:hover svg {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 480px) {
+      .services-box {
+        padding: 14px 16px;
+      }
+
+      .services-list {
+        grid-template-columns: 1fr 1fr; /* Mantém 2 colunas como na imagem */
+        gap: 8px 12px;
+      }
+
+      .services-header {
+        font-size: 14px;
+      }
+
+      .services-list li {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="tiktok-services">
+    <div class="services-box">
+      <div class="services-header">
+        <div class="services-title">
+          <!-- Ícone escudo -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 11.93 4.16-1.19 8-6.38 8-11.93V5l-8-3zM12 20c-3.31-.97-6-5.12-6-9V6.3l6-2.25 6 2.25V11c0 3.88-2.69 8.03-6 9z"/>
+          </svg>
+          <span>Serviços do TikTok Shop</span>
+        </div>
+        <svg class="services-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+          <path d="M7.05 4.55l5.9 5.45-5.9 5.45 1.4 1.55 7.3-7-7.3-7z"/>
+        </svg>
+      </div>
+
+      <ul class="services-list">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <path d="M7.629 14.314l-4.95-4.95 1.414-1.414 3.536 3.535 8.486-8.485 1.414 1.414z"/>
+          </svg>
+          Devolução gratuita
+        </li>
+
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <path d="M7.629 14.314l-4.95-4.95 1.414-1.414 3.536 3.535 8.486-8.485 1.414 1.414z"/>
+          </svg>
+          Cupom por perda ou dano
+        </li>
+
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <path d="M7.629 14.314l-4.95-4.95 1.414-1.414 3.536 3.535 8.486-8.485 1.414 1.414z"/>
+          </svg>
+          Pagamento seguro
+        </li>
+
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <path d="M7.629 14.314l-4.95-4.95 1.414-1.414 3.536 3.535 8.486-8.485 1.414 1.414z"/>
+          </svg>
+          Cupom por atraso na coleta
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</body>
+</html>
+
+
+
+</body>
+</html>
+
+<!-- Customer Reviews Section (Image 3) -->
+<section class="reviews-section">
+  <h2 class="reviews-header">Avaliações dos clientes <span>(1.3 mil)</span></h2>
+</section>
+
+<style>
+.reviews-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.reviews-header {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F1111; /* cor usada pela Amazon */
+  margin: 0;
+  text-align: left;
+  font-family: Arial, sans-serif;
+}
+
+.reviews-header span {
+  font-weight: 400;
+  color: #0F1111;
+}
+</style>
+
+
+  <!-- Depoimento 1 -->
+  <div class="review-card" style="background:#fff; border-radius:12px; padding:16px; margin-bottom:20px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+    <div class="review-header" style="display:flex; align-items:center; gap:12px;">
+      <div class="reviewer-avatar" style="background:#007bff; color:#fff; font-weight:bold; border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center;">
+        CS
+      </div>
+      <div class="reviewer-info">
+        <div class="reviewer-name" style="font-weight:bold;">Ricardo Silva</div>
+        <div class="star-rating" style="color:#FFD700; font-size:1.2rem; margin-top:0px;">★★★★★</div>
+        
+      </div>
+    </div>
+    <div class="reviewer-location" style="font-size:0.9rem; color:#666;">São Paulo, SP</div>
+    <div class="review-text" style="margin-top:10px; line-height:1.5; color:#333;">
+      "Chegou tudo certinho e bem embalado e chegou dentro do prazo. veio a árvore  completa com todas as peças. Muito bom.
+
+
+
+"
+    </div>
+    <div class="review-images" style="display:flex; gap:10px; margin-top:10px;">
+      <div class="review-image">
+        <img src="data:image/jpeg;base64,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" alt="Avaliação JBL 1" style="width:50px; height:auto; border-radius:8px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Depoimento 2 -->
+  <div class="review-card" style="background:#fff; border-radius:12px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+    <div class="review-header" style="display:flex; align-items:center; gap:12px;">
+      <div class="reviewer-avatar" style="background:#28a745; color:#fff; font-weight:bold; border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center;">
+        AM
+      </div>
+      <div class="reviewer-info">
+        <div class="reviewer-name" style="font-weight:bold;">Ana Martins</div>
+        <div class="star-rating" style="color:#FFD700; font-size:1.2rem; margin-top:0px;">★★★★★</div>
+        
+      </div>
+    </div>
+    <div class="reviewer-location" style="font-size:0.9rem; color:#666;">Rio de Janeiro, RJ</div>
+    <div class="review-text" style="margin-top:10px; line-height:1.5; color:#333;">
+      "Ainda não usei mas está funcionando perfeitamente. Designer moderno,   belo conjunto. Muito forte e útil. Chegou direitinho, dentro do prazo. Recomendo.
+
+"
+    </div>
+    <div class="review-images" style="display:flex; gap:10px; margin-top:10px;">
+      <div class="review-image">
+        <img src="https://www.pinesandneedles.com/cdn/shop/files/homepage-hero-blue-gold-decorated-with-stag-pines-and-needles_2000x1500.jpg" alt="Avaliação JBL 2" style="width:50px; height:auto; border-radius:8px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Estilos responsivos -->
+  <style>
+    @media (max-width: 600px) {
+      .reviews-section {
+        padding: 10px;
+      }
+      .review-card {
+        padding: 12px;
+      }
+      .reviewer-avatar {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 0.9rem;
+      }
+      .review-text {
+        font-size: 0.95rem;
+      }
+      .review-images img {
+        width: 50px !important;
+      }
+    }
+  </style>
+</section>
+
+
+
+
+
+
+
+
+</div>
+</div>
+</section>
+<!-- Store Reviews & Product Description (Image 4) -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descrição do Produto</title>
+  <style>
+    /* === ISOLAMENTO DO CSS === */
+    .store-section * {
+      box-sizing: border-box;
+      font-family: ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji",
+        "Segoe UI Symbol", "Noto Color Emoji";
+    }
+
+    .store-section {
+      background-color: #fff;
+      color: #111;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    /* ====== TÍTULOS ====== */
+    .store-section .reviews-header {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* ====== CARTÃO DA LOJA ====== */
+    .store-section .store-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .store-section .store-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .store-section .store-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .store-section .store-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .store-section .store-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .store-section .store-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .store-section .store-products {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .store-section .follow-button {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .store-section .follow-button:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* ====== DESCRIÇÃO ====== */
+    .store-section .description-section {
+      margin-top: 10px;
+    }
+
+    .store-section .description-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
+    }
+
+    .store-section .description-text {
+      font-size: 15px;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    .store-section .subheading {
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    /* ====== RESPONSIVO ====== */
+    @media (max-width: 480px) {
+      .store-section {
+        padding: 14px;
+      }
+
+      .store-section .store-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .store-section .follow-button {
+        width: 100%;
+        text-align: center;
+        padding: 8px 0;
+      }
+
+      .store-section .description-title {
+        font-size: 16px;
+      }
+
+      .store-section .description-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="store-section">
+    <h2 class="reviews-header">Avaliações da loja (74)</h2>
+
+    <div class="store-card">
+      <div class="store-info">
+        <div class="store-avatar">
+          <img src="https://novembertktk.shop/assets/celsinho-shop-logo-2w15yIbu.png" alt="Avatar da Loja">
+        </div>
+        <div class="store-text">
+          <div class="store-name">Celsinho Shop</div>
+          <div class="store-products">74 produtos</div>
+        </div>
+      </div>
+      <button class="follow-button">Seguir</button>
+    </div>
+
+    <div class="description-section">
+      <h3 class="description-title">Descrição do Produto</h3>
+
+      <p class="description-text">
+        Transforme a sua casa nesta temporada com a nossa linda <strong>Árvore de Natal Premium de 2 metros</strong>, criada para trazer calor, elegância e uma atmosfera festiva mágica a qualquer ambiente.
+      </p>
+
+      <p class="subheading">ENCANTO E QUALIDADE SUPERIOR</p>
+      <p class="description-text">
+        Com folhagem densa e realista e iluminação LED quente já incluída, esta árvore oferece uma presença visual impressionante — perfeita para noites aconchegantes, reuniões familiares, fotos festivas e decoração elegante.
+      </p>
+
+      <p class="subheading">DURABILIDADE E PRATICIDADE</p>
+      <p class="description-text">
+        Construída para durar, pode ser reutilizada ano após ano, mantendo sempre sua aparência vibrante e encantadora.
+      </p>
+
+      <p class="subheading">CARACTERÍSTICAS</p>
+      <p class="description-text">
+        • Aparência completa e densa (sem lacunas vazias)<br>
+        • Inclui iluminação LED quente (não é necessária compra extra)<br>
+        • 2 m de altura para uma presença visual impressionante<br>
+        • Ornamentos elegantes incluídos<br>
+        • Montagem fácil e rápida<br>
+        • Adequada para residências, escritórios e espaços comerciais
+      </p>
+
+      <p class="subheading">POR QUE OS CLIENTES ADORAM</p>
+      <p class="description-text">
+        Cria instantaneamente um ambiente mágico de Natal.<br>
+        Perfeita para fotos de família e redes sociais.<br>
+        Uma escolha que combina tradição, elegância e praticidade.
+      </p>
+
+      <p class="description-text">
+        🎄 A AOC celebra o espírito do Natal com a mesma excelência que a tornou referência mundial em tecnologia e design.<br><br>
+        🌟 Com qualidade profissional e inovação avançada, transforma cada momento em uma experiência única — agora com um toque especial de magia natalina.<br><br>
+        🎅 Com décadas de tradição, a AOC oferece uma linha completa de produtos perfeitos para presentear e iluminar o seu Natal ao redor do mundo.
+      </p>
+    </div>
+  </section>
+</body>
+</html>
+
+</div>
+</section>
+<!-- Collapsible Sections (Image 5) -->
+<section class="collapsible-section">
+<div class="collapsible-header" onclick="toggleCollapsible(this)">
+<span class="collapsible-title">Aviso Legal</span>
+<svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6,9 12,15 18,9"></polyline>
+</svg>
+</div>
+<div class="collapsible-content">
+<p class="legal-notice">
+• Preços válidos até o fim do estoque<br>
+• Ofertas não cumulativas com outros descontos<br>
+• Garantia de 12 meses do fabricante
+</p>
+</div>
+</section>
+<section class="collapsible-section">
+<div class="collapsible-header" onclick="toggleCollapsible(this)">
+<span class="collapsible-title">Comece a comprar</span>
+<svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6,9 12,15 18,9"></polyline>
+</svg>
+</div>
+<div class="collapsible-content">
+<ul class="legal-list">
+<li>Escolha seus produtos favoritos</li>
+<li>Adicione ao carrinho</li>
+<li>Finalize sua compra com segurança</li>
+</ul>
+</div>
+</section>
+<section class="collapsible-section">
+<div class="collapsible-header" onclick="toggleCollapsible(this)">
+<span class="collapsible-title">Ganhe dinheiro conosco</span>
+<svg class="collapsible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6,9 12,15 18,9"></polyline>
+</svg>
+</div>
+<div class="collapsible-content">
+<ul class="legal-list">
+<li>Programa de afiliados disponível</li>
+<li>Comissões atrativas por venda</li>
+<li>Suporte completo para parceiros</li>
+</ul>
+</div>
+</section>
+<section class="collapsible-section">
+<div class="collapsible-header" onclick="toggleCollapsible(this)">
+<span class="collapsible-title">Política e legal</span>
+<svg class="collapsible-icon rotated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="6,9 12,15 18,9"></polyline>
+</svg>
+</div>
+<div class="collapsible-content expanded">
+<p class="legal-notice">
+Nossa plataforma segue rigorosamente as normas do Código de Defesa do Consumidor, garantindo seus direitos e proporcionando uma experiência de compra segura e transparente. Todos os produtos passam por rigoroso controle de qualidade antes da entrega.
+</p>
+</div>
+</section>
+</div>
+<!-- Fixed Bottom Navigation (Image 6) - ALWAYS VISIBLE -->
+<nav class="bottom-navigation">
+  <div class="bottom-nav-container">
+    <!-- ====== Item Loja ====== -->
+    <div class="nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" 
+           width="24" height="24" viewBox="0 0 24 24" 
+           fill="none" stroke="currentColor" stroke-width="2" 
+           stroke-linecap="round" stroke-linejoin="round" 
+           class="nav-icon">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      <div class="nav-label">Loja</div>
+    </div>
+
+    <!-- ====== Item Chat ====== -->
+    <div class="nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" 
+           width="24" height="24" viewBox="0 0 24 24" 
+           fill="none" stroke="currentColor" stroke-width="2" 
+           stroke-linecap="round" stroke-linejoin="round" 
+           class="nav-icon">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+      </svg>
+      <div class="nav-label">Chat</div>
+    </div>
+
+    <!-- ====== Botão Comprar ====== -->
+    <a href="https://pay.pagamentosegurotiktok.shop/690aab2e48aec77b224d2bab" 
+       target="_blank" rel="noopener noreferrer" class="cta-link">
+      <button class="cta-button">
+        <span class="cta-main">Comprar agora</span>
+        <span class="cta-sub">Frete grátis</span>
+      </button>
+    </a>
+  </div>
+</nav>
+
+<style>
+/* ======== Barra inferior isolada ======== */
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #eee;
+  z-index: 999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.bottom-nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Ícones e textos */
+.bottom-navigation .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  text-decoration: none;
+}
+
+.bottom-navigation .nav-icon {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 2px;
+  stroke: #000;
+}
+
+.bottom-navigation .nav-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #000;
+  text-decoration: none;
+}
+
+/* ======== Botão principal ======== */
+.bottom-navigation .cta-link {
+  flex-grow: 1;
+  display: flex;
+  justify-content: flex-end;
+  text-decoration: none;
+}
+
+.bottom-navigation .cta-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ff2850;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 30px;
+  cursor: pointer;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.2;
+  box-shadow: 0px 4px 10px rgba(255, 40, 80, 0.35); /* sombra suave */
+  transition: all 0.2s ease;
+  transform: translateY(0);
+}
+
+.bottom-navigation .cta-button:hover {
+  background-color: #ff1f47;
+}
+
+.bottom-navigation .cta-button:active {
+  background-color: #e12246; /* escurece levemente ao toque */
+  box-shadow: 0px 1px 4px rgba(255, 40, 80, 0.25);
+  transform: translateY(2px); /* simula toque do app */
+}
+
+/* Texto interno do botão */
+.bottom-navigation .cta-main {
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+
+.bottom-navigation .cta-sub {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0;
+  opacity: 0.95;
+}
+
+/* ======== Responsivo ======== */
+@media (max-width: 480px) {
+  .bottom-nav-container {
+    padding: 6px 10px;
+  }
+
+  .bottom-navigation .cta-button {
+    flex: 1;
+    padding: 12px 28px;
+  }
+
+  .bottom-navigation .cta-main {
+    font-size: 15px;
+  }
+
+  .bottom-navigation .cta-sub {
+    font-size: 12px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const tabs = document.querySelectorAll('.product-tabs .tab');
+  const sections = document.querySelectorAll('section[id]');
+
+  // Clique: rola suavemente até a seção
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = document.getElementById(tab.dataset.target);
+      window.scrollTo({
+        top: target.offsetTop - 80, // ajuste conforme altura do header
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Ao rolar: muda a aba ativa
+  window.addEventListener('scroll', () => {
+    let scrollY = window.pageYOffset;
+
+    sections.forEach(current => {
+      const sectionHeight = current.offsetHeight;
+      const sectionTop = current.offsetTop - 100; // margem de ativação
+      const sectionId = current.getAttribute('id');
+
+      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+        tabs.forEach(tab => tab.classList.remove('active'));
+        document
+          .querySelector(`.product-tabs .tab[data-target="${sectionId}"]`)
+          .classList.add('active');
+      }
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>
